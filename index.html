@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SortWise — Asisten Pilah Sampah Rumah Tangga</title>
+<meta name="description" content="SortWise membantu rumah tangga Indonesia memilah sampah: kategori, cara menyiapkan, tujuan bank sampah/TPS3R/B3, dan estimasi dampak kg & CO2e.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">♻</span>
+    <div>
+      <h1>SortWise</h1>
+      <p class="tagline" data-i18n="tagline">Pilah sampah rumah tangga, tanpa bingung.</p>
+    </div>
+  </div>
+  <button id="langToggle" class="lang-btn" type="button" aria-label="Switch language / Ganti bahasa">EN</button>
+</header>
+
+<main>
+  <section class="card search-card" aria-labelledby="searchHeading">
+    <h2 id="searchHeading" data-i18n="searchHeading">Cari barang</h2>
+    <label class="visually-hidden" for="searchInput" data-i18n="searchLabel">Nama barang</label>
+    <input id="searchInput" type="search" autocomplete="off"
+      placeholder="mis. botol plastik, baterai, kulit pisang…" data-i18n-ph="searchPh">
+    <div class="chips" role="group" aria-label="Filter kategori">
+      <button type="button" class="chip chip-active" data-cat="all" data-i18n="all">Semua</button>
+      <button type="button" class="chip" data-cat="organik" data-i18n="catOrganik">Organik</button>
+      <button type="button" class="chip" data-cat="anorganik" data-i18n="catAnorganik">Daur Ulang</button>
+      <button type="button" class="chip" data-cat="b3" data-i18n="catB3">B3 Berbahaya</button>
+      <button type="button" class="chip" data-cat="residu" data-i18n="catResidu">Residu</button>
+    </div>
+    <p id="resultCount" class="muted" aria-live="polite"></p>
+    <ul id="results" class="results"></ul>
+    <p id="noResults" class="muted hidden" data-i18n="noResults">Tidak ditemukan. Coba kata lain, misalnya “botol”, “kertas”, atau “baterai”.</p>
+  </section>
+
+  <section id="detail" class="card detail hidden" aria-labelledby="detailName">
+    <div class="detail-head">
+      <h2 id="detailName"></h2>
+      <span id="detailBadge" class="badge"></span>
+    </div>
+    <p id="detailEn" class="muted"></p>
+    <dl class="detail-grid">
+      <div>
+        <dt data-i18n="prep">Cara menyiapkan</dt>
+        <dd id="detailPrep"></dd>
+      </div>
+      <div>
+        <dt data-i18n="where">Buang / serahkan ke</dt>
+        <dd id="detailWhere"></dd>
+      </div>
+      <div>
+        <dt data-i18n="impact">Estimasi dampak per item</dt>
+        <dd id="detailImpact"></dd>
+      </div>
+      <div>
+        <dt data-i18n="tip">Tips anti-kontaminasi</dt>
+        <dd id="detailTip"></dd>
+      </div>
+    </dl>
+    <form id="logForm" class="log-form">
+      <label for="logQty" data-i18n="qty">Jumlah</label>
+      <input id="logQty" type="number" min="1" max="999" value="1" required>
+      <button type="submit" class="primary" data-i18n="addLog">+ Catat ke log minggu ini</button>
+    </form>
+    <p id="logFeedback" class="muted" aria-live="polite"></p>
+  </section>
+
+  <section class="card" aria-labelledby="dashHeading">
+    <h2 id="dashHeading" data-i18n="dashHeading">Dashboard dampak (minggu ini)</h2>
+    <div class="stats">
+      <div class="stat"><span class="stat-num" id="statDiverted">0 kg</span><span class="stat-label" data-i18n="statDiverted">teralihkan dari TPA</span></div>
+      <div class="stat"><span class="stat-num" id="statCo2">0 kg</span><span class="stat-label" data-i18n="statCo2">CO₂e dihindari (est.)</span></div>
+      <div class="stat"><span class="stat-num" id="statRate">0%</span><span class="stat-label" data-i18n="statRate">tingkat pengalihan</span></div>
+      <div class="stat"><span class="stat-num" id="statItems">0</span><span class="stat-label" data-i18n="statItems">item tercatat</span></div>
+    </div>
+    <div id="weekBars" class="week-bars" aria-label="Grafik kg teralihkan per hari"></div>
+    <ul id="logList" class="log-list"></ul>
+    <p id="logEmpty" class="muted" data-i18n="logEmpty">Belum ada catatan. Pilih barang di atas lalu catat jumlahnya.</p>
+    <button id="clearLog" type="button" class="danger-ghost" data-i18n="clearLog">Hapus semua catatan</button>
+  </section>
+
+  <section class="card" aria-labelledby="labelsHeading">
+    <h2 id="labelsHeading" data-i18n="labelsHeading">Label tempat sampah (siap cetak)</h2>
+    <p class="muted" data-i18n="labelsHint">Tempel di wadah sampah rumah agar semua anggota keluarga konsisten memilah.</p>
+    <div id="labels" class="labels"></div>
+    <button id="printLabels" type="button" class="primary" data-i18n="print">Cetak label</button>
+  </section>
+</main>
+
+<footer class="footer">
+  <p data-i18n="footer">SortWise — dibuat untuk Arbiter Hacks V1 (Rethinking Waste), 20 Des 2026. Estimasi CO₂e bersifat ilustratif (EPA WARM / IPCC).</p>
+</footer>
+
+<script src="sortwise-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

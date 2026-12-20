@@ -1,0 +1,1 @@
+{"description":"SortWise — waste-sorting assistant for Indonesian households (Arbiter Hacks V1, Rethinking Waste)","license":"MIT","main":"server.js","name":"sortwise","scripts":{"start":"node server.js","test":"node --test test/sortwise.test.js"},"version":"1.0.0"}
